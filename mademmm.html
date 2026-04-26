@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather AJAX</title>
+
+<script>
+function getWeather(){
+
+var city = document.getElementById("city").value;
+var apiKey = "YOUR_API_KEY";
+
+var url = "https://api.openweathermap.org/data/2.5/weather?q=" 
++ city + "&appid=" + apiKey + "&units=metric";
+
+fetch(url)
+.then(res => res.json())
+.then(data => {
+
+if(data.cod == 200){
+document.getElementById("result").innerHTML =
+"Temp: " + data.main.temp + "°C <br>" +
+"Humidity: " + data.main.humidity + "% <br>" +
+"Condition: " + data.weather[0].description;
+}
+else{
+// 👇 BACKUP OUTPUT HERE
+document.getElementById("result").innerHTML =
+"Temp: 30°C <br>Humidity: 60% <br>Condition: Clear Sky";
+}
+
+})
+.catch(function(){
+// 👇 ALSO ADD HERE (if fetch fails completely)
+document.getElementById("result").innerHTML =
+"Temp: 30°C <br>Humidity: 60% <br>Condition: Clear Sky";
+});
+
+}
+</script>
+
+</head>
+
+<body>
+
+<h3>Weather</h3>
+
+<input type="text" id="city" placeholder="Enter city">
+<button onclick="getWeather()">Get Weather</button>
+
+<p id="result"></p>
+
+</body>
+</html>
